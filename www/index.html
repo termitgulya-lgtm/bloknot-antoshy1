@@ -1185,21 +1185,166 @@ body:has(.incoming-order-backdrop) { overflow: hidden; }
 .waiter-profile-dialog { max-height:100%; overflow:auto; overscroll-behavior:contain; }
 .waiter-profile-actions button { min-height:44px; border-radius:12px; }
 body:has(#menuNotice:not([hidden])), body:has(.waiter-profile-backdrop) { overflow:hidden; }
+/* 50 Parallel — visual test, no application logic changes */
+:root { --card:rgba(250,255,253,.91); --ink:#173c39; --muted:#526d69; --line:#c9dfd8; --accent:#176b58; --accent-light:#dcefe7; --shadow:0 8px 24px #123f3920; }
+body > header {background:rgba(237,249,244,.88); border-bottom:1px solid #ffffff99; backdrop-filter:blur(14px); box-shadow:0 4px 20px #153e3920;}
+header h1 {letter-spacing:-.035em; font-weight:800;}
+nav {background:#ffffff65; border:1px solid #ffffffa0; box-shadow:none;}
+button {border-radius:12px; background:#e4efeb; color:var(--ink);}
+button.primary,nav button.active {background:linear-gradient(135deg,#176b58,#318c79);color:white;box-shadow:0 3px 8px #176b5820;}
+button:focus-visible {outline:2px solid #247e6b;outline-offset:2px;}
+button:disabled {opacity:.48;box-shadow:none;}
+.card:not(.welcome-card) {border-radius:18px;border:1px solid #ffffffa0;box-shadow:var(--shadow);}
+.table-card:not(.has-order) {background:linear-gradient(145deg,#e5f5eb,#c8e8d8);border:1px solid #91c8ad;box-shadow:0 3px 10px #174b3920;}
+.table-card.has-order {background:linear-gradient(145deg,#fff0ed,#f6d5d1);border:1px solid #e2a29a;box-shadow:0 3px 10px #60332c18;}
+.table-card.selected {outline:2px solid #176b58;outline-offset:-2px;}
+.table-card .table-name {font-weight:800;letter-spacing:-.02em;}
+.table-icon-action {box-shadow:none;border-radius:8px;}
+.table-delete-icon {background:#f9e3df;color:#a33b31;}
+.table-edit-icon {background:#ffffffb0;color:#176b58;}
+.table-selector .grid {gap:9px;}
+.layout {gap:12px;}
+.layout > .card {background:rgba(250,255,253,.90);border:1px solid #ffffffb0;}
+.layout > .card h3 {color:#174f47;letter-spacing:-.02em;}
+.layout .section-title {background:#e0efe9;border:1px solid #cce3da;border-radius:10px;padding:10px 8px;margin:10px 0 5px;letter-spacing:0;text-transform:none;color:#315e55;}
+.layout .category-name {color:#176b58;text-decoration:none;}
+.menu-row,.order-row {border-bottom-color:#d6e6e0;}
+.item-title {line-height:1.3;}
+.order-screen-header {border-bottom:1px solid #d3e5df;padding-bottom:8px;}
+.order-footer {border-top:1px solid #d3e5df;}
+#orderModal {background-color:#2f918a;}
+#orderModal > .order-screen {background:rgba(248,255,252,.91);border-radius:0;}
+#orderModal .order-screen-header {background:rgba(229,245,238,.95);}
+@media(max-width:760px){
+ header h1 {font-size:18px;}
+ nav {border-radius:12px;}
+ nav button {min-height:36px;}
+ .layout {gap:7px;}
+ .layout > .card {border-radius:14px;padding:8px;}
+ .layout .section-title {padding:8px 5px;font-size:12px;}
+ .layout .menu-row {padding:10px 0;}
+ .layout .menu-row button {min-height:34px;}
+ .table-selector .table-card {border-radius:12px;}
+ .table-selector .table-name {font-size:12px;}
+ .table-selector .badge {font-size:9px;}
+}
+
+
+
+
+/* Compact navigation */
+body > header {position:relative;z-index:20;justify-content:flex-start;flex-wrap:nowrap;padding:8px 12px;gap:10px;}
+#navToggle {width:40px;height:40px;flex:none;display:grid;place-items:center;padding:9px;color:#176b58;background:#ffffffb0;}
+#navToggle svg {width:24px;height:24px;}
+#mainNav {position:absolute;top:calc(100% + 5px);left:10px;width:min(310px,calc(100vw - 20px));box-sizing:border-box;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow:auto;max-height:70vh;background:#f3faf7;box-shadow:0 12px 35px #123c3a44;padding:8px;z-index:22;}
+#mainNav[hidden] {display:none!important;}
+#mainNav button {text-align:left;white-space:normal;min-width:0;min-height:44px;}
+@media(max-width:760px){body > header {padding:5px 8px;} main {height:calc(100dvh - 51px);} body.menu-page main {min-height:calc(100dvh - 51px);} }
+
+
+/* V4: opaque trigger and overlay drawer */
+#navToggle {background:#155c50!important;color:#fff!important;border:1px solid #ffffff80!important;border-radius:12px!important;box-shadow:0 3px 10px #103d4050!important;opacity:1!important;visibility:visible!important;min-width:40px;}
+#navShade {position:fixed;inset:0;z-index:9100;background:rgba(8,28,29,.60);opacity:0;visibility:hidden;transition:opacity .23s,visibility .23s;touch-action:none;}
+#navShade.open {opacity:1;visibility:visible;}
+#mainNav {position:fixed!important;inset:0 auto 0 0!important;width:min(340px,85vw)!important;height:100dvh!important;max-height:none!important;z-index:9101!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:8px!important;padding: max(18px,env(safe-area-inset-top)) 16px 20px!important;background:#f4faf7!important;border:0!important;border-radius:0 22px 22px 0!important;box-shadow:12px 0 45px #0004!important;transform:translateX(-105%);visibility:hidden;transition:transform .26s ease,visibility .26s;overscroll-behavior:contain;}
+#mainNav.open {transform:translateX(0);visibility:visible;}
+#mainNav button {flex:0 0 auto!important;width:100%!important;min-height:52px!important;padding:12px 14px!important;font-size:15px!important;border-radius:12px!important;}
+#mainNav .drawer-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px 20px;color:#155c50;border-bottom:1px solid #cbded6;margin-bottom:8px;}
+#mainNav .drawer-heading button {width:42px!important;min-height:42px!important;padding:0!important;background:#155c50!important;color:white!important;font-size:24px!important;text-align:center!important;}
+#mainNav .drawer-heading small {display:block;font-size:11px;letter-spacing:1px;margin-top:5px;}
+@media(prefers-reduced-motion:reduce){#mainNav,#navShade{transition:none!important;}}
+
+/* V5 mobile workspace */
+@media(max-width:760px){
+body > header {padding:6px 10px;gap:10px;min-height:56px;}
+#navToggle {width:44px;height:44px;}
+body > header h1 {flex:1;text-align:center;font-size:16px;margin:0 44px 0 0;}
+body > header h1::before {content:"50 PARALLEL";display:block;font-size:17px;letter-spacing:2px;color:#155c50;}
+body.tables-page #app {padding:8px 8px 4px;}
+#app .mobile-table-home .table-selector {overflow:visible;max-height:none;width:100%;}
+#app .mobile-table-home .table-selector .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:9px;}
+#app .mobile-table-home .table-card {width:auto;min-width:0;min-height:100px;padding:15px 5px 28px;}
+#app .mobile-table-home .table-name {font-size:17px;}
+#app .mobile-table-home .badge {font-size:11px;}
+#app .mobile-table-home .table-icon-action {width:27px;height:27px;}
+body.tables-page #app:not(:has(.mobile-order-bar)) {overflow-y:auto;}
+#app .mobile-order-bar {display:flex;align-items:center;gap:10px;padding:7px;background:#f4faf5ed;border-radius:12px;margin-bottom:8px;color:#174f43;}
+#app .mobile-order-bar button {min-height:40px;}
+body.tables-page #app > .layout {grid-template-columns:minmax(0,53fr) minmax(0,47fr);gap:6px;}
+#app .layout > .card {padding:7px;scrollbar-gutter:auto;overflow-anchor:none;}
+#app .layout .menu-row {gap:5px;align-items:flex-start;flex-direction:column;}
+#app .layout .menu-row button {align-self:flex-end;min-height:36px;min-width:44px;}
+#app .layout .item-title {overflow-wrap:anywhere;font-size:13px;}
+#app .layout .order-row {flex-direction:column;align-items:stretch;gap:6px;}
+#app .layout .item-actions {justify-content:flex-end;}
+#app .layout .item-actions button {min-width:34px;min-height:34px;}
+#app .layout .order-footer .actions {width:100%;}
+#app .layout .order-footer button {width:100%;white-space:normal;min-height:40px;}
+#app .layout .order-screen-header {flex-wrap:wrap;gap:5px;}
+#app .layout .order-screen-header h3 {font-size:13px;}
+#app .layout .order-screen-header button {font-size:11px;}
+#mainNav {padding-top:max(18px,var(--safe-top))!important;padding-bottom:max(20px,var(--safe-bottom))!important;}
+}
+.mobile-order-bar{display:none;}
+@media(min-width:761px){.mobile-table-home{display:contents;}}
+@media(max-width:760px){#app .mobile-table-home[data-selected=true],#app .desktop-order-gap{display:none;}#app .mobile-table-home + .desktop-order-gap + .empty{display:none;} }
+
+#navToggle {position:relative!important;display:grid!important;place-items:center!important;background:#155c50!important;color:white!important;flex:0 0 44px!important;width:44px!important;height:44px!important;}
+#navToggle svg {display:block!important;width:25px!important;height:25px!important;stroke:white!important;}
+#mainNav:not(.open){pointer-events:none!important;visibility:hidden!important;transform:translateX(-110%)!important;}
+#mainNav.open{pointer-events:auto!important;visibility:visible!important;transform:translateX(0)!important;}
+#mainNav{top:0!important;bottom:0!important;left:0!important;right:auto!important;height:100vh!important;height:100dvh!important;align-items:stretch!important;flex-wrap:nowrap!important;overflow-y:auto!important;overflow-x:hidden!important;}
+#navShade{pointer-events:none;}
+#navShade.open{pointer-events:auto;}
+@media(max-width:760px){body > header{display:flex!important;justify-content:flex-start!important;}body > header h1{margin:0!important;text-align:center!important;flex:1!important;} }
+
+.order-category-strip{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;min-width:0;padding:4px 2px 8px;overscroll-behavior-x:contain;scrollbar-width:thin;touch-action:pan-x;}
+.order-category-strip .category-chip{flex:0 0 auto;white-space:nowrap;min-height:44px;font-size:16px;font-weight:650;background:#edf7ef;color:#174f43;border-radius:10px;padding:10px 14px;}
+.order-category-strip .category-chip.active{background:#124c40;color:white;}
+#app .layout .order-screen{display:flex;flex-direction:column;overflow:hidden!important;}
+#app .order-screen-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;}
+#app .order-footer{flex:none;display:block;padding-top:6px;}
+.order-total{font-size:19px;font-weight:750;color:#174f43;margin-bottom:5px;overflow-wrap:anywhere;}
+#orderMenuPanel .menu-row{display:block!important;background:#e5f1e9;border-radius:10px;padding:9px;margin:0 0 7px;cursor:pointer;}
+.dish-bottom{display:flex;justify-content:space-between;align-items:center;gap:3px;font-size:14px;color:#174f43;margin-top:5px;}
+#orderMenuPanel .dish-bottom button{min-width:40px;min-height:40px;font-size:23px;padding:0;}
+@media(max-width:760px){
+body.tables-page #app > .layout{grid-template-columns:minmax(0,55fr) minmax(0,45fr)!important;gap:6px;}
+#app .layout > .card{background:#f5faf6!important;padding:7px!important;}
+#app .layout .item-title{font-size:15px!important;line-height:1.3;font-weight:650;overflow-wrap:anywhere;white-space:normal;}
+#app .layout h3{font-size:16px!important;line-height:1.25;overflow-wrap:anywhere;}
+#app .layout .item-actions{justify-content:space-between;gap:3px;}
+#app .layout .item-actions button{min-width:36px;min-height:40px;font-size:18px;padding:4px;}
+#app .layout .order-row input{font-size:14px!important;}
+#app .layout .order-screen-header button{font-size:13px;white-space:normal;}
+#app .layout .order-footer button{font-size:13px;padding:6px;min-height:40px;}
+#app .layout .order-screen-scroll .actions button{white-space:normal;font-size:13px;min-height:38px;}
+}
+
+
+/* V8: archive page vertical scrolling */
+html.archive-page, body.archive-page {height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;}
+body.archive-page main {height:auto!important;min-height:0;max-height:none;overflow:visible!important;padding-bottom:max(24px,env(safe-area-inset-bottom));}
+body.archive-page #app {height:auto!important;max-height:none;overflow:visible!important;touch-action:pan-y;}
 </style>
 </head>
 
 <body>
   <header>
+    <button type="button" id="navToggle" aria-label="Меню навигации" aria-controls="mainNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <h1>Блокнот официанта</h1>
-    <nav>
+
+  </header>
+
+  <div id="navShade" aria-hidden="true"></div>
+    <nav id="mainNav" aria-hidden="true" inert>
+      <div class="drawer-heading"><div><strong>50 PARALLEL</strong><small>БЛОКНОТ ОФИЦИАНТА</small></div><button type="button" id="navClose" aria-label="Закрыть меню">×</button></div>
       <button id="nav-tables" onclick="setView('tables')">Столы и заказы</button>
       <button id="nav-menu" onclick="setView('menu')">Меню</button>
       <button id="nav-archive" onclick="setView('archive')">Архив</button>
       <button id="nav-sent" onclick="setView('sent')">Отправленные заказы</button>
       <button id="nav-settings" onclick="setView('settings')">⚙ Настройки</button>
     </nav>
-  </header>
-
   <main id="app"></main>
   <div id="orderModal" role="dialog" aria-modal="true" aria-label="Заказ" hidden></div>
 
@@ -1385,6 +1530,9 @@ uiTranslate();
     let selectedTableId = null;
     let expandedCategoryId = state.categories?.[0]?.id || null;
 
+    function selectOrderCategory(id) {
+      expandedCategoryId=id; render(); const panel=document.getElementById("orderMenuPanel"); if(panel) panel.scrollTop=0;
+    }
     function toggleCategory(id) {
       expandedCategoryId = expandedCategoryId === id ? null : id;
       render();
@@ -1409,11 +1557,27 @@ uiTranslate();
       }[c]));
     }
 
+    function setNavOpen(open) {
+      const nav = document.getElementById('mainNav');
+      nav.classList.toggle('open', open);
+      nav.inert = !open;
+      nav.setAttribute('aria-hidden', String(!open));
+      document.getElementById('navShade').classList.toggle('open', open);
+      document.getElementById('navToggle').setAttribute('aria-expanded', String(open));
+      if(open) document.getElementById('navClose').focus({preventScroll:true});
+    }
+    document.getElementById('navToggle').addEventListener('click', () => setNavOpen(!document.getElementById('mainNav').classList.contains('open')));
+    for (const id of ['navShade','navClose']) document.getElementById(id).addEventListener('click', () => {setNavOpen(false);document.getElementById('navToggle').focus({preventScroll:true});});
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.getElementById('mainNav').classList.contains('open')) {
+        setNavOpen(false); document.getElementById('navToggle').focus({preventScroll:true});
+      }
+    });
     function setView(nextView) {
+      setNavOpen(false);
       view = nextView;
+      if(nextView === "tables" && matchMedia("(max-width:760px)").matches) {selectedTableId=null;expandedCategoryId=null;}
       render();
-      const tab = document.getElementById("nav-" + nextView);
-      if(tab && tab.parentElement) { const nav=tab.parentElement; const a=tab.getBoundingClientRect(), b=nav.getBoundingClientRect(); nav.scrollLeft += a.left < b.left ? a.left-b.left : a.right > b.right ? a.right-b.right : 0; }
       window.scrollTo(0,0);
     }
 
@@ -1431,7 +1595,7 @@ uiTranslate();
       };
 
       state.tables.push(table);
-      selectedTableId = table.id;
+      selectedTableId = matchMedia("(max-width:760px)").matches ? null : table.id;
       expandedCategoryId = null;
 
       save();
@@ -1914,7 +2078,7 @@ uiTranslate();
             addedRow.classList.remove("blink-yellow");
           }, { once: true });
 
-          const scroller = orderModalOpen ? orderPanel.querySelector(".order-screen-scroll") : orderPanel;
+          const scroller = orderPanel.querySelector(".order-screen-scroll") || orderPanel;
           const delta = addedRow.getBoundingClientRect().bottom - scroller.getBoundingClientRect().bottom;
           if (delta > 0) scroller.scrollBy({ top: delta + 8, behavior: "smooth" });
           else if (addedRow.getBoundingClientRect().top < scroller.getBoundingClientRect().top) {
@@ -2338,44 +2502,18 @@ uiTranslate();
           </div>
         `).join("");
 
-        const menuSections = state.categories
-          .slice()
-          .sort((a, b) => a.name.localeCompare(b.name, "ru", { sensitivity: "base" }))
-          .map(category => {
-          const items = state.menu
-            .filter(i => i.categoryId === category.id)
-            .sort((a, b) => a.name.localeCompare(b.name, "ru", { sensitivity: "base" }));
-
-          if (!items.length) return "";
-
-          const isCollapsed = expandedCategoryId !== category.id;
-
-          return `
-            <div class="section-title collapsible-header"
-              onclick="toggleCategory('${category.id}')">
-              <span>${isCollapsed ? "▸" : "▾"}</span>
-              <span><span class="category-name">${esc(category.name)}</span> (${items.length})</span>
-            </div>
-
-            ${isCollapsed ? "" : items.map(item => `
-              <div class="menu-row">
-                <div>
-                  <div class="item-title">${esc(item.name)}</div>${item.price != null ? `<small>${esc(item.price)} грн</small>` : ""}
-                </div>
-
-                <button class="primary small"
-                  onclick="addToOrder('${selected.id}','${item.id}')">
-                  Добавить
-                </button>
-              </div>
-            `).join("")}
-          `;
-        }).join("");
-
+        const categories = state.categories.slice().sort((a,b)=>a.name.localeCompare(b.name,"ru",{sensitivity:"base"}));
+        if (!categories.some(c=>c.id===expandedCategoryId)) expandedCategoryId=categories[0]?.id||null;
+        const activeCategory=categories.find(c=>c.id===expandedCategoryId);
+        const categoryStrip=categories.map(c=>`<button type="button" class="category-chip ${c.id===expandedCategoryId?'active':''}" onclick="selectOrderCategory('${c.id}')">${esc(c.name)}</button>`).join("");
+        const menuSections=state.menu.filter(i=>i.categoryId===expandedCategoryId).sort((a,b)=>a.name.localeCompare(b.name,"ru",{sensitivity:"base"})).map(item=>`
+          <div class="menu-row" onclick="addToOrder('${selected.id}','${item.id}')"><div><div class="item-title">${esc(item.name)}</div></div><div class="dish-bottom"><span>${item.price!=null?esc(item.price)+' грн':''}</span><button class="primary small" aria-label="Добавить" onclick="event.stopPropagation();addToOrder('${selected.id}','${item.id}')">+</button></div></div>`).join("");
+        const total=order.items.reduce((sum,i)=>sum+Number(i.price??state.menu.find(m=>m.id===i.menuItemId)?.price??0)*i.qty,0);
         orderPanel = `
+          <div class="order-category-strip" aria-label="Категории меню">${categoryStrip}</div>
           <div class="layout">
-            <section class="card">
-              <h3>Меню</h3>
+            <section class="card" id="orderMenuPanel" data-table-id="${esc(selected.id)}">
+              <h3>${esc(activeCategory?.name || uiT("Меню"))}</h3>
               ${menuSections ||
                 `<p class="muted">Добавьте категории и позиции в разделе «Меню».</p>`
               }
@@ -2403,7 +2541,9 @@ uiTranslate();
                 `<p class="muted">В этом счёте пока нет позиций.</p>`
               }
 
+              </div>
               <div class="order-footer">
+                <div class="order-total">${uiLanguage==="uk"?"Разом":uiLanguage==="en"?"Total":"Итого"}: ${total.toFixed(2)} ₴</div>
                 <div class="actions">
                   <button
                     onclick="shareOrder('${selected.id}')"
@@ -2417,20 +2557,21 @@ uiTranslate();
                   </button>
                 </div>
               </div>
-              </div>
             </section>
           </div>
         `;
       }
 
       return `
+        <div class="mobile-table-home" ${selected ? 'data-selected="true"' : ''}>
         <div class="toolbar">
           <h2>Столы и заказы</h2>
           <button class="primary" onclick="addTable()">＋ Добавить стол</button>
         </div>
-
         ${tableCards}
-        <div style="height:20px"></div>
+        </div>
+        ${selected ? `<div class="mobile-order-bar"><button onclick="selectedTableId=null;expandedCategoryId=null;render()" aria-label="К столам">←</button><strong>${uiT("Стол №")}${esc(selected.number)}</strong></div>` : ''}
+        <div class="desktop-order-gap" style="height:20px"></div>
         ${orderPanel}
       `;
     }
@@ -3178,6 +3319,8 @@ uiTranslate();
       document.body.classList.toggle("android-tables", /Android/i.test(navigator.userAgent));
       document.documentElement.classList.toggle("menu-page", view === "menu");
       document.body.classList.toggle("menu-page", view === "menu");
+      document.documentElement.classList.toggle("archive-page", view === "archive");
+      document.body.classList.toggle("archive-page", view === "archive");
       document.documentElement.classList.toggle("settings-page", view === "settings");
       document.body.classList.toggle("settings-page", view === "settings");
 
@@ -3197,10 +3340,24 @@ uiTranslate();
       const orderScrollTop = modal.querySelector(".order-screen-scroll")?.scrollTop || 0;
       if (orderModalOpen && view !== "tables") closeOrderModal();
       if (view === "tables") {
+        const previousMenu = modal.querySelector('#orderMenuPanel') || app.querySelector('#orderMenuPanel');
+        const menuScroll = previousMenu?.dataset.tableId === String(selectedTableId) ? previousMenu.scrollTop : 0;
+        const previousTables = app.querySelector('.table-selector');
+        const tablesScroll = previousTables ? [previousTables.scrollTop, previousTables.scrollLeft] : [0,0];
+        const categoryLeft=app.querySelector(".order-category-strip")?.scrollLeft||0;
+        const rightScroll=app.querySelector(".order-screen-scroll")?.scrollTop||0;
         app.innerHTML = renderTables();
+        const strip=app.querySelector(".order-category-strip"); if(strip) strip.scrollLeft=categoryLeft;
+        const right=app.querySelector(".order-screen-scroll"); if(right) right.scrollTop=rightScroll;
+        const nextMenu = app.querySelector('#orderMenuPanel');
+        if (nextMenu) nextMenu.scrollTop = menuScroll;
+        const nextTables = app.querySelector('.table-selector');
+        if (nextTables) { nextTables.scrollTop = tablesScroll[0]; nextTables.scrollLeft = tablesScroll[1]; }
         if (orderModalOpen) {
           modal.replaceChildren();
           if (!mountOrderModal(orderScrollTop)) closeOrderModal();
+          const restoredMenu = modal.querySelector("#orderMenuPanel");
+          if (restoredMenu) restoredMenu.scrollTop = menuScroll;
         }
       } else if (view === "menu") {
         app.innerHTML = renderMenu();
@@ -3296,6 +3453,7 @@ uiTranslate();
       exitFocus = null;
     }
     function handleExitBack() {
+      if (document.getElementById("mainNav").classList.contains("open")) { setNavOpen(false); return; }
       if (!document.getElementById("menuNotice").hidden) { finishMenuNotice(false); return; }
       if (!document.getElementById("menuImportDialog").hidden) { closeMenuImport(); return; }
       if (!exitDialog.hidden) { hideExitDialog(); return; }
