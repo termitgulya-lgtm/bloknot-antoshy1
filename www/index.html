@@ -1326,13 +1326,42 @@ body.tables-page #app > .layout{grid-template-columns:minmax(0,55fr) minmax(0,45
 html.archive-page, body.archive-page {height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;}
 body.archive-page main {height:auto!important;min-height:0;max-height:none;overflow:visible!important;padding-bottom:max(24px,env(safe-area-inset-bottom));}
 body.archive-page #app {height:auto!important;max-height:none;overflow:visible!important;touch-action:pan-y;}
+
+/* Modern Pro V9 */
+#proTheme{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#155c50;color:white;font-size:24px;padding:0;}
+body > header h1{flex:1;text-align:center;line-height:1.15;font-size:15px!important;}
+body > header h1::before{content:"50° PARALLEL";display:block;font-size:18px;letter-spacing:2px;color:#155c50;}
+.pro-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px;}
+.pro-stats>div{background:#fff;border-radius:14px;padding:12px;color:#174f43;min-width:0;}
+.pro-stats small{display:block;font-size:12px;}.pro-stats strong{display:block;font-size:21px;margin-top:5px;overflow-wrap:anywhere;}
+#app .table-card{background:#fff;border:1px solid #dce9e0;box-shadow:0 3px 10px #123c3a18;}
+#app .table-card.has-order{background:#f5e4d8;border-color:#e6c4a9;}
+#app .table-card.has-order .badge{background:#f5e4d8;color:#85451f;}
+#app .table-card .table-name{font-weight:750;}
+#orderMenuPanel .menu-row{background:transparent;border-radius:0;border-bottom:1px solid #dce8e0;margin:0;padding:12px 4px;}
+#orderMenuPanel .dish-bottom button{border-radius:50%;background:#e1efe5;color:#155c46;border:0;}
+.order-category-strip .category-chip{border-radius:24px;background:#fff;}
+.order-category-strip .category-chip.active{background:#124c40;color:white;}
+#app .layout > .card{background:#fff!important;}
+#app .order-footer,.order-footer{background:#124c40;border-radius:12px;padding:9px!important;color:white;}
+.order-total{color:white!important;font-size:21px;}
+.order-footer button{background:#e5f2e9!important;color:#124c40!important;}
+html.pro-dark{color-scheme:dark;--line:#547266;--text:#e8f3e9;--muted:#b6d1c1;}
+html.pro-dark body > header{background:#173b32;color:#fff;}html.pro-dark body > header h1::before{color:#e5f4df;}
+html.pro-dark #app .card,html.pro-dark #app .layout > .card,html.pro-dark .pro-stats>div,html.pro-dark #mainNav,html.pro-dark .mobile-order-bar,html.pro-dark #orderModal .order-screen{background:#213e35!important;color:#edf6ed!important;border-color:#547266!important;}
+html.pro-dark #app .table-card.has-order{background:#594239!important;}
+html.pro-dark #app h2,html.pro-dark #app h3,html.pro-dark #app .item-title,html.pro-dark #app .table-name,html.pro-dark .dish-bottom,html.pro-dark .drawer-heading,html.pro-dark #app .muted{color:#edf6ed!important;}
+html.pro-dark #app input,html.pro-dark #app textarea,html.pro-dark #app select{background:#345348;color:#fff;border-color:#547266;}
+html.pro-dark .order-category-strip .category-chip{background:#345348;color:#fff;}html.pro-dark .order-category-strip .category-chip.active{background:#b9dca8;color:#142c28;}
+html.pro-dark #orderMenuPanel .menu-row{border-color:#547266;}
+@media(max-width:760px){#app .mobile-table-home .table-card{min-height:110px;}#app .layout .item-title{font-size:15px!important;}#app .layout .order-footer button{min-height:40px;}body > header h1{margin:0!important;}}
 </style>
 </head>
 
 <body>
   <header>
     <button type="button" id="navToggle" aria-label="Меню навигации" aria-controls="mainNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <h1>Блокнот официанта</h1>
+    <h1>Блокнот Антоши</h1><button id="proTheme" type="button" aria-label="Сменить тему" onclick="proToggleTheme()">☾</button>
 
   </header>
 
@@ -1400,7 +1429,7 @@ body.archive-page #app {height:auto!important;max-height:none;overflow:visible!i
   </script>
   <input type="file" id="menuImportFile" accept=".xlsx,.csv,.json" hidden onchange="readMenuImport(this)">
   <div id="menuNotice" hidden role="dialog" aria-modal="true" aria-labelledby="noticeHeading"><section class="notice-card"><div id="noticeSymbol" aria-hidden="true">i</div><h3 id="noticeHeading"></h3><div id="menuNoticeText"></div><textarea id="noticeCopy" readonly hidden aria-label="Скопируйте текст заказа:"></textarea><div class="notice-actions"><button id="menuNoticeNo" hidden>Отмена</button><button id="menuNoticeYes" class="primary">Готово</button></div></section></div>
-  <div id="menuImportDialog" hidden role="dialog" aria-modal="true" aria-labelledby="menuImportTitle"><section><h2 id="menuImportTitle">Меню готово к загрузке</h2><strong id="menuImportStats"></strong><p id="menuImportNote"></p><pre id="menuImportPreview"></pre><label><input type="radio" name="menuImportMode" value="add" checked> Добавить к существующему меню</label><label><input type="radio" name="menuImportMode" value="update"> Добавить новые блюда и обновить цены существующих</label><label><input type="radio" name="menuImportMode" value="replace"> Полностью заменить меню</label><button class="primary" onclick="applyMenuImport()">Загрузить меню</button><button onclick="closeMenuImport()">Отмена</button></section></div>
+  <div id="menuImportDialog" hidden role="dialog" aria-modal="true" aria-labelledby="menuImportTitle"><section><h2 id="menuImportTitle">Меню готово к загрузке</h2><strong id="menuImportStats"></strong><p id="menuImportNote"></p><pre id="menuImportPreview"></pre><label><input type="radio" name="menuImportMode" value="add" checked> Добавить к существующему меню</label><label><input type="radio" name="menuImportMode" value="replace"> Полностью заменить меню</label><button class="primary" onclick="applyMenuImport()">Загрузить меню</button><button onclick="closeMenuImport()">Отмена</button></section></div>
 <script>
 const uiDict = {"Стол №": ["Стіл №", "Table #"], "Заказ — стол №": ["Замовлення — стіл №", "Order — table #"], "Блокнот официанта": ["Блокнот офіціанта", "Waiter notebook"], "Столы и заказы": ["Столи та замовлення", "Tables & orders"], "Меню": ["Меню", "Menu"], "Архив": ["Архів", "Archive"], "Отправленные заказы": ["Надіслані замовлення", "Sent orders"], "⚙ Настройки": ["⚙ Налаштування", "⚙ Settings"], "Готово": ["Готово", "Done"], "✓ Готово": ["✓ Готово", "✓ Done"], "Останусь зарабатывать": ["Залишуся заробляти", "I'll stay and earn"], "Пойду так и не заработав": ["Піду так і не заробивши", "I'll leave without earning"], "Есть заказ": ["Є замовлення", "Has order"], "Свободен": ["Вільний", "Available"], "Выберите стол, чтобы открыть заказ.": ["Оберіть стіл, щоб відкрити замовлення.", "Select a table to open an order."], "＋ Новый счёт": ["＋ Новий рахунок", "＋ New bill"], "Комментарий к блюду...": ["Коментар до страви...", "Dish comment..."], "Добавить": ["Додати", "Add"], "Скрыть": ["Приховати", "Hide"], "Показать экран": ["Показати екран", "Show screen"], "Поделиться заказом": ["Поділитися замовленням", "Share order"], "Завершить": ["Завершити", "Complete"], "＋ Добавить стол": ["＋ Додати стіл", "＋ Add table"], "В этом счёте пока нет позиций.": ["У цьому рахунку ще немає позицій.", "This bill is empty."], "＋ Позиция": ["＋ Позиція", "＋ Item"], "Изменить": ["Змінити", "Change"], "Удалить": ["Видалити", "Delete"], "Только просмотр": ["Лише перегляд", "View only"], "Редактировать": ["Редагувати", "Edit"], "＋ Категория": ["＋ Категорія", "＋ Category"], "＋ Позиция меню": ["＋ Позиція меню", "＋ Menu item"], "Импорт меню": ["Імпорт меню", "Import menu"], "Загрузить файл меню": ["Завантажити файл меню", "Import menu file"], "Скачать шаблон Excel": ["Завантажити шаблон Excel", "Download Excel template"], "Выгрузить меню": ["Експортувати меню", "Export menu"], "Восстановить копию": ["Відновити копію", "Restore backup"], "Меню готово к загрузке": ["Меню готове до завантаження", "Menu ready to import"], "Добавить к существующему меню": ["Додати до наявного меню", "Add to existing menu"], "Добавить новые блюда и обновить цены существующих": ["Додати нові страви та оновити ціни наявних", "Add new dishes and update existing prices"], "Полностью заменить меню": ["Повністю замінити меню", "Replace entire menu"], "Загрузить меню": ["Завантажити меню", "Import menu"], "Отмена": ["Скасувати", "Cancel"], "Подтвердить": ["Підтвердити", "Confirm"], "Настройки и группа": ["Налаштування та група", "Settings & group"], "Состояние подключения": ["Стан підключення", "Connection status"], "Аккаунт": ["Обліковий запис", "Account"], "Выйти из аккаунта": ["Вийти з облікового запису", "Sign out"], "Вход и регистрация": ["Вхід і реєстрація", "Sign in & register"], "Электронная почта": ["Електронна пошта", "Email"], "Пароль": ["Пароль", "Password"], "Не менее 6 символов": ["Не менше 6 символів", "At least 6 characters"], "Войти": ["Увійти", "Sign in"], "Создать аккаунт": ["Створити обліковий запис", "Create account"], "Профиль официанта": ["Профіль офіціанта", "Waiter profile"], "Имя и фамилия": ["Ім’я та прізвище", "Full name"], "Номер телефона": ["Номер телефону", "Phone number"], "Сохранить профиль": ["Зберегти профіль", "Save profile"], "Группа официантов": ["Група офіціантів", "Waiter group"], "Создать новую группу": ["Створити нову групу", "Create new group"], "Создать группу": ["Створити групу", "Create group"], "Вступить по коду приглашения": ["Приєднатися за кодом запрошення", "Join by invitation code"], "Вступить в группу": ["Приєднатися до групи", "Join group"], "Обновить данные группы": ["Оновити дані групи", "Refresh group"], "Пригласить по номеру телефона": ["Запросити за номером телефону", "Invite by phone"], "Номер телефона сотрудника": ["Номер телефону працівника", "Employee phone number"], "Создать приглашение": ["Створити запрошення", "Create invitation"], "Выйти из группы": ["Вийти з групи", "Leave group"], "Приглашения для меня": ["Запрошення для мене", "My invitations"], "Проверить приглашения": ["Перевірити запрошення", "Check invitations"], "Принять приглашение": ["Прийняти запрошення", "Accept invitation"], "Новых приглашений пока нет.": ["Нових запрошень поки немає.", "No new invitations."], "Общее меню группы": ["Спільне меню групи", "Shared group menu"], "Опубликовать моё меню для группы": ["Опублікувати моє меню для групи", "Publish my menu to group"], "Загрузить / обновить общее меню": ["Завантажити / оновити спільне меню", "Download / update shared menu"], "Обновить": ["Оновити", "Refresh"], "Принят": ["Прийнято", "Accepted"], "Ожидает принятия": ["Очікує прийняття", "Pending acceptance"], "Архив заказов": ["Архів замовлень", "Order archive"], "Завершённых заказов пока нет.": ["Завершених замовлень поки немає.", "No completed orders yet."], "Удалить из архива": ["Видалити з архіву", "Delete from archive"], "А как же Мальдивы?": ["А як же Мальдіви?", "What about the Maldives?"], "С такими темпами максимум — маршрутка домой.": ["Такими темпами максимум — маршрутка додому.", "At this rate, you'll only afford the bus home."], "А чаевые?!": ["А чайові?!", "What about tips?!"], "Работа не волк, но чаевые сами себя не принесут.": ["Робота не вовк, але чайові самі себе не принесуть.", "Work can wait, but tips won't earn themselves."], "Не бросай меня!": ["Не кидай мене!", "Don't leave me!"], "Твой кошелёк только начал верить в светлое будущее.": ["Твій гаманець тільки почав вірити у світле майбутнє.", "Your wallet just started believing in a bright future."], "А как же Porsche?": ["А як же Porsche?", "What about the Porsche?"], "Твой будущий Porsche неодобрительно сигналит.": ["Твій майбутній Porsche несхвально сигналить.", "Your future Porsche is honking in disapproval."], "Ещё по кофейку?": ["Ще по каві?", "Another coffee?"], "Кофе выпит, а состояние ещё не заработано.": ["Каву випито, а статки ще не зароблено.", "Coffee is finished, fortune is not."], "Домой уже?": ["Вже додому?", "Going home already?"], "Дома тебя ждёт диван, а здесь — деньги.": ["Вдома чекає диван, а тут — гроші.", "Your sofa awaits at home; money awaits here."], "Официант, держись!": ["Офіціанте, тримайся!", "Hang in there, waiter!"], "Осталось всего пару столиков… Так говорили ещё три часа назад.": ["Залишилося лише кілька столиків… Так казали ще три години тому.", "Just a couple of tables left… That's what they said three hours ago."], "А яхта?": ["А яхта?", "What about the yacht?"], "Ну всё, сегодня опять без яхты.": ["Ну все, сьогодні знову без яхти.", "Well, no yacht again today."], "Ошибка 402": ["Помилка 402", "Error 402"], "Недостаточно чаевых для завершения рабочего дня.": ["Недостатньо чайових для завершення робочого дня.", "Insufficient tips to end the shift."], "Попытка побега!": ["Спроба втечі!", "Escape attempt!"], "Внимание! Обнаружена попытка побега официанта.": ["Увага! Виявлено спробу втечі офіціанта.", "Warning! Waiter escape attempt detected."], "Импорт доступен администратору.": ["Імпорт доступний адміністратору.", "Import is available to administrators."], "Меню загружено.": ["Меню завантажено.", "Menu imported."], "Резервной копии пока нет.": ["Резервної копії поки немає.", "No backup yet."], "Удалить стол": ["Видалити стіл", "Delete table"], "Изменить номер": ["Змінити номер", "Change number"], "Открыть настройки": ["Відкрити налаштування", "Open settings"], "Столов пока нет. Нажмите «Добавить стол», чтобы начать.": ["Столів поки немає. Натисніть «Додати стіл», щоб почати.", "No tables yet. Tap Add table to begin."], "Добавьте категории и позиции в разделе «Меню».": ["Додайте категорії та позиції в розділі «Меню».", "Add categories and items in Menu."], "В этой категории пока нет позиций.": ["У цій категорії ще немає позицій.", "No items in this category yet."], "Категорий пока нет. Создайте категорию, затем добавьте блюда и напитки.": ["Категорій поки немає. Створіть категорію, потім додайте страви та напої.", "No categories yet. Create a category, then add dishes and drinks."], "Войдите в группу официантов, чтобы видеть отправленные заказы.": ["Увійдіть до групи офіціантів, щоб бачити надіслані замовлення.", "Join a waiter group to view sent orders."], "Войдите в аккаунт, чтобы создать группу или присоединиться к ней.": ["Увійдіть до облікового запису, щоб створити групу або приєднатися до неї.", "Sign in to create or join a group."], "Для каждого официанта нужен отдельный аккаунт. Если включено подтверждение почты, сначала откройте письмо Supabase.": ["Для кожного офіціанта потрібен окремий обліковий запис. Якщо ввімкнено підтвердження пошти, спочатку відкрийте лист Supabase.", "Each waiter needs a separate account. If email confirmation is enabled, open the Supabase email first."], "Не удалось загрузить библиотеку Supabase. Проверьте подключение к интернету.": ["Не вдалося завантажити бібліотеку Supabase. Перевірте підключення до інтернету.", "Could not load Supabase. Check your internet connection."], "Аккаунт подключён. Создайте группу или вступите по коду.": ["Обліковий запис підключено. Створіть групу або вступіть за кодом.", "Account connected. Create a group or join using a code."], "Попросите администратора пригласить вас по номеру телефона или передать код группы.": ["Попросіть адміністратора запросити вас за номером телефону або надати код групи.", "Ask the administrator to invite you by phone or share the group code."], "Список участников загружается по кнопке «Обновить данные группы».": ["Список учасників завантажується кнопкою «Оновити дані групи».", "Select Refresh group data to load the member list."], "При выходе доступ к общему меню и участникам группы будет прекращён. Личные заказы на этом устройстве останутся.": ["Після виходу доступ до спільного меню та учасників групи буде припинено. Особисті замовлення на цьому пристрої залишаться.", "Leaving removes access to the shared menu and group members. Personal orders on this device will remain."], "Администратор может отправить текущее меню всем участникам. Официанты смогут загрузить общее меню на свой телефон.": ["Адміністратор може надіслати поточне меню всім учасникам. Офіціанти зможуть завантажити спільне меню на свій телефон.", "The administrator can publish the current menu to all members. Waiters can download it to their phones."], "Эту кнопку можно использовать повторно, когда администратор обновит меню.": ["Цю кнопку можна використовувати повторно, коли адміністратор оновить меню.", "Use this button again whenever the administrator updates the menu."], "Вы ещё не отправляли заказы коллегам.": ["Ви ще не надсилали замовлення колегам.", "You have not sent any orders to colleagues yet."], "Например, Антон Иванов": ["Наприклад, Антон Іванов", "For example, Anton Ivanov"], "Например, Основная смена": ["Наприклад, Основна зміна", "For example, Main shift"], "Например, A1B2C3D4": ["Наприклад, A1B2C3D4", "For example, A1B2C3D4"], "Код приглашения:": ["Код запрошення:", "Invitation code:"], "администратор": ["адміністратор", "administrator"], "официант": ["офіціант", "waiter"], "Группа:": ["Група:", "Group:"], "Роль:": ["Роль:", "Role:"], "Вход выполнен:": ["Вхід виконано:", "Signed in:"], "Получатель:": ["Отримувач:", "Recipient:"], "Кому отправлен:": ["Кому надіслано:", "Sent to:"], "Отправлен": ["Надіслано", "Sent"], "Комментарий:": ["Коментар:", "Comment:"], "Официант": ["Офіціант", "Waiter"], "Введите email и пароль.": ["Введіть електронну пошту та пароль.", "Enter your email and password."], "Введите email и пароль не короче 6 символов.": ["Введіть електронну пошту та пароль не коротший за 6 символів.", "Enter your email and a password of at least 6 characters."], "Supabase не загрузился. Проверьте интернет-соединение.": ["Supabase не завантажився. Перевірте підключення до інтернету.", "Supabase failed to load. Check your internet connection."], "Аккаунт создан. Проверьте почту и подтвердите адрес, затем войдите в приложение.": ["Обліковий запис створено. Перевірте пошту та підтвердьте адресу, потім увійдіть у застосунок.", "Account created. Check your email and confirm your address, then sign in."], "Не удалось создать аккаунт:": ["Не вдалося створити обліковий запис:", "Could not create account:"], "Не удалось войти:": ["Не вдалося увійти:", "Could not sign in:"], "Вход выполнен": ["Вхід виконано", "Signed in"], "Кому отправить заказ?": ["Кому надіслати замовлення?", "Who should receive the order?"], "Выберите официанта. Заказ поступит прямо в его приложение.": ["Оберіть офіціанта. Замовлення надійде безпосередньо в його застосунок.", "Select a waiter. The order will be sent directly to their app."], "Отправить →": ["Надіслати →", "Send →"], "Администратор": ["Адміністратор", "Administrator"], "Официант без имени": ["Офіціант без імені", "Unnamed waiter"], "В группе пока нет других официантов.": ["У групі поки немає інших офіціантів.", "There are no other waiters in the group yet."], "Общее меню загружено/обновлено на этом устройстве. Кнопка загрузки останется доступной; заказы не затронуты.": ["Спільне меню завантажено/оновлено на цьому пристрої. Кнопка завантаження залишиться доступною; замовлення не змінено.", "The shared menu has been downloaded/updated on this device. The download button remains available; orders are unaffected."]};
 Object.assign(uiDict, {"Новый заказ от коллеги": ["Нове замовлення від колеги", "New order from a colleague"], "Принять заказ": ["Прийняти замовлення", "Accept order"], "Позже": ["Пізніше", "Later"], "отправил заказ со стола №": ["надіслав замовлення зі столу №", "sent an order from table #"], "Список блюд пуст.": ["Список страв порожній.", "The order is empty."], "Заказ отправлен. Он появится в приложении выбранного официанта.": ["Замовлення надіслано. Воно з’явиться в застосунку обраного офіціанта.", "Order sent. It will appear in the selected waiter’s app."], "Заказ принят и добавлен отдельным счётом. Отправитель увидит статус «Принят».": ["Замовлення прийнято й додано окремим рахунком. Відправник побачить статус «Прийнято».", "Order accepted and added as a separate bill. The sender will see the Accepted status."], "Этот заказ уже был добавлен ранее.": ["Це замовлення вже було додано раніше.", "This order has already been added."], "Заказ отправлен": ["Замовлення надіслано", "Order sent"], "Заказ принят": ["Замовлення прийнято", "Order accepted"], "Не удалось отправить заказ:": ["Не вдалося надіслати замовлення:", "Could not send order:"], "Не удалось принять заказ:": ["Не вдалося прийняти замовлення:", "Could not accept order:"], "Требуется подключение к группе.": ["Потрібне підключення до групи.", "Group connection required."], "Заказ уже изменён или пуст.": ["Замовлення вже змінено або порожнє.", "The order has changed or is empty."]});
@@ -1425,7 +1454,7 @@ function uiMessage(s){
  const k=s.trim(); if(uiDict[k]) return s.replace(k,uiT(k));
  const patterns=[
  [/^(\d+) блюд · (\d+) категорий · (\d+) совпадений$/, '$1 страв · $2 категорій · $3 збігів','$1 items · $2 categories · $3 matches'],
- [/^(\d+) повторов в файле пропущено\. Изменения только на этом устройстве; цены не участвуют в расчёте заказов\.$/,'Пропущено повторів: $1. Зміни лише на цьому пристрої; ціни не враховуються в розрахунках.','$1 duplicates skipped. Changes are local; prices are not used in order totals.'],
+ [/^(\d+) повторов в файле пропущено\. Изменения только на этом устройстве\.$/,'Пропущено повторів: $1. Зміни лише на цьому пристрої; ціни не враховуються в розрахунках.','$1 duplicates skipped. Changes are local; prices are not used in order totals.'],
  [/^Общее меню опубликовано: (\d+) категорий, (\d+) позиций\.$/,'Спільне меню опубліковано: $1 категорій, $2 позицій.','Shared menu published: $1 categories, $2 items.'],
  [/^Заполните поле «(.*)»\.$/,'Заповніть поле «$1».','Fill in the field «$1».'],
  [/^Завершить (.*) для стола №(.*)\?$/,'Завершити $1 для столу №$2?','Finish $1 for table #$2?'],
@@ -2032,6 +2061,32 @@ uiTranslate();
       render();
     }
 
+    let hapticEnabled = true;
+    try { hapticEnabled = localStorage.getItem('pro_haptic') !== 'off'; } catch(e) {}
+    function haptic(pattern) {
+      if (!hapticEnabled) return;
+      try {
+        const native = window.Capacitor?.Plugins?.Haptics;
+        if (window.Capacitor?.isNativePlatform?.() && native) {
+          const run = async () => {
+            const parts = Array.isArray(pattern) ? pattern : [pattern];
+            for (let i = 0; i < parts.length; i++) {
+              if (!hapticEnabled) break;
+              if (i % 2 === 0) await native.vibrate({duration: parts[i]});
+              await new Promise(resolve => setTimeout(resolve, parts[i]));
+            }
+          };
+          run().catch(() => { try { navigator.vibrate?.(pattern); } catch(e) {} });
+          return;
+        }
+        navigator.vibrate?.(pattern);
+      } catch(e) {}
+    }
+    function setHaptic(enabled) {
+      hapticEnabled = enabled;
+      try { localStorage.setItem('pro_haptic', enabled ? 'on' : 'off'); } catch(e) {}
+      if(enabled) haptic(25); else try { navigator.vibrate?.(0); } catch(e) {}
+    }
     function addToOrder(tableId, menuItemId) {
       const item = state.menu.find(i => i.id === menuItemId);
       if (!item) return;
@@ -2043,6 +2098,7 @@ uiTranslate();
         order = getActiveBill(tableId);
       }
 
+      haptic(25);
       const existing = order.items.find(i => i.menuItemId === item.id);
 
       if (existing) {
@@ -2106,6 +2162,7 @@ uiTranslate();
       if (!item) return;
 
       item.qty += change;
+      haptic(item.qty <= 0 ? 55 : 15);
 
       if (item.qty <= 0) {
         order.items.splice(index, 1);
@@ -2323,6 +2380,7 @@ uiTranslate();
       )) return;
 
       if (!state.orders[tableId]?.bills?.includes(order) || !order.items?.length) return;
+      haptic([35,65,35]);
       state.archive.unshift({
         id: makeId(),
         tableNumber: table.number,
@@ -2407,6 +2465,7 @@ uiTranslate();
     function renderTables() {
       const selected = state.tables.find(t => t.id === selectedTableId);
 
+      const proCount = t => (state.orders[t.id]?.bills || []).reduce((n,b)=>n+(b.items||[]).reduce((a,i)=>a+Number(i.qty||0),0),0);
       const tableCards = state.tables.length
         ? `<div class="table-selector"><div class="grid">${state.tables.map(t => {
             const hasOrder = state.orders[t.id]?.bills?.some(
@@ -2425,7 +2484,7 @@ uiTranslate();
                 onclick="event.stopPropagation();deleteTable('${t.id}')">×</button>
 
               <div class="table-name">${uiT("Стол №")}${esc(t.number)}</div>
-              <div class="badge">${hasOrder ? "Есть заказ" : "Свободен"}</div>
+              <div class="badge">${hasOrder ? proCount(t)+" шт." : "Свободен"}</div>
 
               <button class="table-icon-action table-edit-icon"
                 type="button"
@@ -2483,7 +2542,7 @@ uiTranslate();
         const orderItems = order.items.map((item, index) => `
           <div class="order-row" data-order-item-id="${esc(item.menuItemId)}">
             <div>
-              <div class="item-title">${esc(item.name)}</div>${item.price != null ? `<small>${esc(item.price)} грн</small>` : ""}
+              <div class="item-title">${esc(item.name)}</div>
               <input
                 type="text"
                 value="${esc(item.comment || "")}"
@@ -2507,8 +2566,8 @@ uiTranslate();
         const activeCategory=categories.find(c=>c.id===expandedCategoryId);
         const categoryStrip=categories.map(c=>`<button type="button" class="category-chip ${c.id===expandedCategoryId?'active':''}" onclick="selectOrderCategory('${c.id}')">${esc(c.name)}</button>`).join("");
         const menuSections=state.menu.filter(i=>i.categoryId===expandedCategoryId).sort((a,b)=>a.name.localeCompare(b.name,"ru",{sensitivity:"base"})).map(item=>`
-          <div class="menu-row" onclick="addToOrder('${selected.id}','${item.id}')"><div><div class="item-title">${esc(item.name)}</div></div><div class="dish-bottom"><span>${item.price!=null?esc(item.price)+' грн':''}</span><button class="primary small" aria-label="Добавить" onclick="event.stopPropagation();addToOrder('${selected.id}','${item.id}')">+</button></div></div>`).join("");
-        const total=order.items.reduce((sum,i)=>sum+Number(i.price??state.menu.find(m=>m.id===i.menuItemId)?.price??0)*i.qty,0);
+          <div class="menu-row" onclick="addToOrder('${selected.id}','${item.id}')"><div><div class="item-title">${esc(item.name)}</div></div><div class="dish-bottom"><span></span><button class="primary small" aria-label="Добавить" onclick="event.stopPropagation();addToOrder('${selected.id}','${item.id}')">+</button></div></div>`).join("");
+        const total=order.items.reduce((n,i)=>n+Number(i.qty||0),0);
         orderPanel = `
           <div class="order-category-strip" aria-label="Категории меню">${categoryStrip}</div>
           <div class="layout">
@@ -2543,7 +2602,7 @@ uiTranslate();
 
               </div>
               <div class="order-footer">
-                <div class="order-total">${uiLanguage==="uk"?"Разом":uiLanguage==="en"?"Total":"Итого"}: ${total.toFixed(2)} ₴</div>
+                <div class="order-total">${uiLanguage==="uk"?"Страв":uiLanguage==="en"?"Items":"Блюд"}: ${total}</div>
                 <div class="actions">
                   <button
                     onclick="shareOrder('${selected.id}')"
@@ -2568,6 +2627,7 @@ uiTranslate();
           <h2>Столы и заказы</h2>
           <button class="primary" onclick="addTable()">＋ Добавить стол</button>
         </div>
+        <div class="pro-stats"><div><small>Открытые заказы</small><strong>${state.tables.filter(t=>state.orders[t.id]?.bills?.some(b=>b.items?.length)).length}</strong></div><div><small>Всего блюд</small><strong>${state.tables.reduce((n,t)=>n+proCount(t),0)}</strong></div></div>
         ${tableCards}
         </div>
         ${selected ? `<div class="mobile-order-bar"><button onclick="selectedTableId=null;expandedCategoryId=null;render()" aria-label="К столам">←</button><strong>${uiT("Стол №")}${esc(selected.number)}</strong></div>` : ''}
@@ -2580,7 +2640,7 @@ uiTranslate();
     const menuNorm = s => String(s ?? '').trim().normalize('NFC').toLocaleLowerCase();
     const menuKey = (c,n) => JSON.stringify([menuNorm(c),menuNorm(n)]);
     function menuExportRows() {
-      return state.menu.map(m => ({'Категория':state.categories.find(c=>c.id===m.categoryId)?.name || '', 'Название блюда':m.name, 'Цена':m.price ?? ''}));
+      return state.menu.map(m => ({'Категория':state.categories.find(c=>c.id===m.categoryId)?.name || '', 'Название блюда':m.name}));
     }
     let menuNoticeResolve = null;
     const noticeQueue = [];
@@ -2643,9 +2703,9 @@ uiTranslate();
     async function menuDownload(template) {
       try {
         if (!window.XLSX) throw Error('Модуль Excel не загружен.');
-        const rows = template ? [{'Категория':'Кава','Название блюда':'Еспресо','Цена':55}] : menuExportRows();
+        const rows = template ? [{'Категория':'Кава','Название блюда':'Еспресо'}] : menuExportRows();
         const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows,{header:['Категория','Название блюда','Цена']}),'Меню');
+        XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows,{header:['Категория','Название блюда']}),'Меню');
         const name=template?'menu-template.xlsx':'menu.xlsx';
         if(window.Capacitor?.isNativePlatform?.()) {
           const {Filesystem,Share}=window.Capacitor.Plugins;
@@ -2674,16 +2734,14 @@ uiTranslate();
           const fields=Object.fromEntries(Object.entries(r).map(([k,v])=>[menuNorm(k),v]));
           const c=String(fields['категория']??fields['category']??fields['категорія']??'').trim();
           const n=String(fields['название блюда']??fields['название']??fields['назва страви']??fields['назва']??fields['name']??'').trim();
-          const p=fields['цена']??fields['ціна']??fields['price']??'';
-          const price=String(p).trim()===''?null:Number(String(p).trim().replace(',','.'));
-          if(!c||!n||c.length>200||n.length>300||(price!==null&&(!Number.isFinite(price)||price<0))) throw Error('Некорректная строка '+(i+2));
-          const key=menuKey(c,n); if(unique.has(key)){duplicates++;return;} unique.set(key,{c,n,price});
+          if(!c||!n||c.length>200||n.length>300) throw Error('Некорректная строка '+(i+2));
+          const key=menuKey(c,n); if(unique.has(key)){duplicates++;return;} unique.set(key,{c,n});
         });
         importRows=[...unique.values()];
         const existing=new Set(menuExportRows().map(r=>menuKey(r['Категория'],r['Название блюда'])));
         document.getElementById('menuImportStats').textContent=`${importRows.length} блюд · ${new Set(importRows.map(r=>menuNorm(r.c))).size} категорий · ${importRows.filter(r=>existing.has(menuKey(r.c,r.n))).length} совпадений`;
-        document.getElementById('menuImportNote').textContent=`${duplicates} повторов в файле пропущено. Изменения только на этом устройстве; цены не участвуют в расчёте заказов.`;
-        document.getElementById('menuImportPreview').textContent=importRows.slice(0,12).map(r=>`${r.c} — ${r.n}${r.price===null?'':' · '+r.price+' грн'}`).join('\n');
+        document.getElementById('menuImportNote').textContent=`${duplicates} повторов в файле пропущено. Изменения только на этом устройстве.`;
+        document.getElementById('menuImportPreview').textContent=importRows.slice(0,12).map(r=>`${r.c} — ${r.n}`).join('\n');
         document.querySelector('input[name="menuImportMode"][value="add"]').checked=true;
         document.getElementById('menuImportDialog').hidden=false;
       } catch(e){await menuNotice('Не удалось прочитать меню: '+e.message);} finally {input.value='';}
@@ -2702,9 +2760,9 @@ uiTranslate();
           let cat=cats.find(c=>menuNorm(c.name)===menuNorm(r.c));
           if(!cat){cat={id:oldCats.find(c=>menuNorm(c.name)===menuNorm(r.c))?.id||makeId(),name:r.c};cats.push(cat);}
           const item=items.find(m=>m.categoryId===cat.id&&menuNorm(m.name)===menuNorm(r.n));
-          if(item){if(mode==='update'&&r.price!==null)item.price=r.price;continue;}
+          if(item){continue;}
           const old=oldByKey.get(menuKey(r.c,r.n));
-          items.push({id:old?.id||makeId(),name:r.n,categoryId:cat.id,...(r.price===null?{}:{price:r.price})});
+          items.push({id:old?.id||makeId(),name:r.n,categoryId:cat.id});
         }
         state.categories=cats;state.menu=items;save();
       }catch(e){state.categories=oldCats;state.menu=oldMenu;return menuNotice('Импорт отменён: '+e.message);}
@@ -2765,7 +2823,7 @@ uiTranslate();
                 ? items.map(item => `
                     <div class="menu-row">
                       <div>
-                        <div class="item-title">${esc(item.name)}</div>${item.price != null ? `<small>${esc(item.price)} грн</small>` : ""}
+                        <div class="item-title">${esc(item.name)}</div>
                             </div>
 
                       ${isCloudAdmin() ? `<div class="actions">
@@ -2906,6 +2964,7 @@ uiTranslate();
       return `<div class="settings-wrap">
         <div class="toolbar"><h2>Настройки и группа</h2></div>
         <div class="settings-card"><h3>${({uk:'Мова інтерфейсу',ru:'Язык интерфейса',en:'Interface language'})[uiLanguage]}</h3><div class="actions" style="flex-wrap:wrap">${[['uk','Українська'],['ru','Русский'],['en','English']].map(([v,label])=>`<button class="${uiLanguage===v?'primary':''}" onclick="setUiLanguage('${v}')" aria-pressed="${uiLanguage===v}">${label}</button>`).join('')}</div></div>
+        <div class="settings-card"><h3>${({ru:'Тактильный отклик',uk:'Тактильний відгук',en:'Haptic feedback'})[uiLanguage]}</h3><label style="display:flex;align-items:center;gap:12px"><input type="checkbox" style="width:24px;height:24px;flex:none" ${hapticEnabled?'checked':''} onchange="setHaptic(this.checked)">${({ru:'Вибрация при действиях с заказом',uk:'Вібрація під час дій із замовленням',en:'Vibrate on order actions'})[uiLanguage]}</label></div>
         <div class="settings-card"><strong>Состояние подключения</strong><p class="profile-note">${cloudStatusText()}</p>${cloudMessage ? `<p role="status">${esc(cloudMessage)}</p>` : ""}</div>
         ${authBlock}${profileBlock}${groupBlock}${invitationsBlock}${menuSyncBlock}
         <p class="profile-note" style="text-align:center;padding:8px">${({uk:'Оформлення діалогів',ru:'Оформление диалогов',en:'Dialog design'})[uiLanguage]} · 2.1</p>
@@ -3439,7 +3498,7 @@ uiTranslate();
       for (let i = 0; i < 12; i++) {
         const coin = document.createElement("span");
         coin.className = "exit-coin";
-        coin.textContent = "₴";
+        coin.textContent = "✦";
         coin.style.left = `${3 + Math.random() * 88}%`;
         coin.style.animationDelay = `${Math.random() * 1.2}s`;
         coins.append(coin);
@@ -3507,5 +3566,5 @@ uiTranslate();
       });
     }
   </script>
-</body>
+<script>function proToggleTheme(){const d=document.documentElement.classList.toggle('pro-dark');document.getElementById('proTheme').textContent=d?'☀':'☾';try{localStorage.setItem('parallel-pro-theme',d?'dark':'light')}catch(e){}}try{if(localStorage.getItem('parallel-pro-theme')==='dark'){document.documentElement.classList.add('pro-dark');document.getElementById('proTheme').textContent='☀'}}catch(e){}</script></body>
 </html>
