@@ -15,6 +15,9 @@ workflows:
         script: npx cap add android
       - name: Синхронизация веб-приложения
         script: npx cap sync android
+      - name: Проверка разрешения вибрации
+        script: |
+          python3 -c 'from pathlib import Path; p=Path("android/app/src/main/AndroidManifest.xml"); s=p.read_text(); permission="android.permission.VIBRATE"; p.write_text(s if permission in s else s.replace("<application", "<uses-permission android:name=\"android.permission.VIBRATE\" />\n    <application", 1))'
       - name: Установка иконки 50th Parallel
         script: |
           cp -R app-icons/. android/app/src/main/res/
