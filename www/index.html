@@ -2094,13 +2094,22 @@ uiTranslate();
       try {
         const cap=window.Capacitor;
         if(cap?.isNativePlatform?.()) {
-          const native=cap.registerPlugin('OrderVibration');
-          const r=await native.vibrate({duration:ms,strength:hapticStrength});
-          status(`Native V9.6 | Android SDK: ${r.sdk} | VIBRATE: ${r.permission?'OK':'NO'} | Motor: ${r.motor?'YES':'NO'} | Amplitude: ${r.amplitude?'YES':'NO'} | Touch: ${r.touch} | Request: ${r.requested?'OK':'NO'}`);
+          const args={duration:ms,strength:hapticStrength};
+          let r;
+          if(typeof cap.nativePromise==='function') {
+            r=await cap.nativePromise('OrderVibration','vibrate',args);
+          } else if(typeof cap.Plugins?.OrderVibration?.vibrate==='function') {
+            r=await cap.Plugins.OrderVibration.vibrate(args);
+          } else if(typeof cap.registerPlugin==='function') {
+            r=await cap.registerPlugin('OrderVibration').vibrate(args);
+          } else {
+            throw new Error('Android bridge unavailable');
+          }
+          status(`Native V9.7 | Android SDK: ${r.sdk} | VIBRATE: ${r.permission?'OK':'NO'} | Motor: ${r.motor?'YES':'NO'} | Amplitude: ${r.amplitude?'YES':'NO'} | Touch: ${r.touch} | Request: ${r.requested?'OK':'NO'}`);
           return;
         }
         status(typeof navigator.vibrate==='function' && navigator.vibrate(ms)?'Browser: request OK':'Browser: vibration unavailable or blocked');
-      } catch(e) {status('V9.6: '+String(e.message||e));console.warn(e);}
+      } catch(e) {status('V9.7: '+String(e.message||e));console.warn(e);}
     }
     function setHaptic(enabled) {
       hapticEnabled = enabled;
