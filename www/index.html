@@ -2081,27 +2081,26 @@ uiTranslate();
 
     let hapticEnabled = true;
     try { hapticEnabled = localStorage.getItem('pro_haptic') !== 'off'; } catch(e) {}
-    async function haptic(pattern, test = false) {
-      if (!hapticEnabled && !test) return;
-      const parts = (Array.isArray(pattern) ? pattern : [pattern]).map((n,i) => i % 2 ? n : Math.max(65,n));
-      const status = (message) => { if(test) { const el = document.getElementById('hapticStatus'); if(el) el.textContent = message; } };
-      const cap = window.Capacitor;
-      if (cap?.isNativePlatform?.()) {
-        try {
-          const native = cap.Plugins?.Haptics || cap.registerPlugin?.('Haptics');
-          if (!native) throw new Error('Haptics unavailable');
-          for(let i=0;i<parts.length;i++) {
-            if(i % 2 === 0) await native.vibrate({duration:parts[i]});
-            if(i < parts.length-1) await new Promise(r=>setTimeout(r,parts[i]));
-          }
-          status('APK: Haptics OK'); return;
-        } catch(e) { console.warn('Native haptics:',e); status('APK: '+String(e.message || e)); }
-      }
+    let hapticDuration=100, hapticStrength=255;
+    try { hapticDuration=Math.max(40,Math.min(250,Number(localStorage.getItem('pro_haptic_ms'))||100)); hapticStrength=Math.max(1,Math.min(255,Number(localStorage.getItem('pro_haptic_strength'))||255)); } catch(e) {}
+    function setHapticOption(key,value) {
+      if(key==='ms') hapticDuration=Number(value); else hapticStrength=Number(value);
+      try { localStorage.setItem('pro_haptic_'+key,value); } catch(e) {}
+    }
+    async function haptic(pattern,test=false) {
+      if(!hapticEnabled && !test) return;
+      const status=message=>{if(test){const el=document.getElementById('hapticStatus');if(el)el.textContent=message;}};
+      const ms=test?1000:hapticDuration;
       try {
-        if(typeof navigator.vibrate !== 'function') { status('Vibration API недоступен в этом браузере'); return; }
-        const ok = navigator.vibrate(parts);
-        status(ok ? 'Команда вибрации отправлена / Vibration requested' : 'Браузер отклонил вибрацию / Vibration blocked');
-      } catch(e) { console.warn('Vibration:',e); status(String(e.message || e)); }
+        const cap=window.Capacitor;
+        if(cap?.isNativePlatform?.()) {
+          const native=cap.registerPlugin('OrderVibration');
+          const r=await native.vibrate({duration:ms,strength:hapticStrength});
+          status(`Native V9.6 | Android SDK: ${r.sdk} | VIBRATE: ${r.permission?'OK':'NO'} | Motor: ${r.motor?'YES':'NO'} | Amplitude: ${r.amplitude?'YES':'NO'} | Touch: ${r.touch} | Request: ${r.requested?'OK':'NO'}`);
+          return;
+        }
+        status(typeof navigator.vibrate==='function' && navigator.vibrate(ms)?'Browser: request OK':'Browser: vibration unavailable or blocked');
+      } catch(e) {status('V9.6: '+String(e.message||e));console.warn(e);}
     }
     function setHaptic(enabled) {
       hapticEnabled = enabled;
@@ -2985,7 +2984,7 @@ uiTranslate();
       return `<div class="settings-wrap">
         <div class="toolbar"><h2>Настройки и группа</h2></div>
         <div class="settings-card"><h3>${({uk:'Мова інтерфейсу',ru:'Язык интерфейса',en:'Interface language'})[uiLanguage]}</h3><div class="actions" style="flex-wrap:wrap">${[['uk','Українська'],['ru','Русский'],['en','English']].map(([v,label])=>`<button class="${uiLanguage===v?'primary':''}" onclick="setUiLanguage('${v}')" aria-pressed="${uiLanguage===v}">${label}</button>`).join('')}</div></div>
-        <div class="settings-card"><h3>${({ru:'Тактильный отклик',uk:'Тактильний відгук',en:'Haptic feedback'})[uiLanguage]}</h3><label style="display:flex;align-items:center;gap:12px"><input type="checkbox" style="width:24px;height:24px;flex:none" ${hapticEnabled?'checked':''} onchange="setHaptic(this.checked)">${({ru:'Вибрация при действиях с заказом',uk:'Вібрація під час дій із замовленням',en:'Vibrate on order actions'})[uiLanguage]}</label><button type="button" onclick="haptic([250,120,250],true)" style="margin-top:12px">${({ru:'Проверить вибрацию',uk:'Перевірити вібрацію',en:'Test vibration'})[uiLanguage]}</button><p id="hapticStatus" role="status"></p></div>
+        <div class="settings-card"><h3>${({ru:'Тактильный отклик',uk:'Тактильний відгук',en:'Haptic feedback'})[uiLanguage]}</h3><label style="display:flex;align-items:center;gap:12px"><input type="checkbox" style="width:24px;height:24px;flex:none" ${hapticEnabled?'checked':''} onchange="setHaptic(this.checked)">${({ru:'Вибрация при действиях с заказом',uk:'Вібрація під час дій із замовленням',en:'Vibrate on order actions'})[uiLanguage]}</label><label style="display:block;margin-top:12px">${({ru:'Длительность (мс)',uk:'Тривалість (мс)',en:'Duration (ms)'})[uiLanguage]} <input type="range" min="40" max="250" step="10" value="${hapticDuration}" oninput="setHapticOption('ms',this.value);this.nextElementSibling.textContent=this.value"><span>${hapticDuration}</span></label><label style="display:block;margin-top:12px">${({ru:'Сила (если поддерживается)',uk:'Сила (якщо підтримується)',en:'Strength (if supported)'})[uiLanguage]} <input type="range" min="1" max="255" value="${hapticStrength}" oninput="setHapticOption('strength',this.value);this.nextElementSibling.textContent=this.value"><span>${hapticStrength}</span></label><button type="button" onclick="haptic([250,120,250],true)" style="margin-top:12px">${({ru:'Проверить вибрацию',uk:'Перевірити вібрацію',en:'Test vibration'})[uiLanguage]}</button><p id="hapticStatus" role="status"></p></div>
         <div class="settings-card"><strong>Состояние подключения</strong><p class="profile-note">${cloudStatusText()}</p>${cloudMessage ? `<p role="status">${esc(cloudMessage)}</p>` : ""}</div>
         ${authBlock}${profileBlock}${groupBlock}${invitationsBlock}${menuSyncBlock}
         <p class="profile-note" style="text-align:center;padding:8px">${({uk:'Оформлення діалогів',ru:'Оформление диалогов',en:'Dialog design'})[uiLanguage]} · 2.1</p>
